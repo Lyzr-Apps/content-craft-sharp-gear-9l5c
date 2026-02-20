@@ -266,8 +266,8 @@ function PricingModal({ currentPlan, onSelectPlan, onClose }: { currentPlan: Pla
 }
 
 // ─── Admin Dashboard ───
-function AdminTab({ usageLog, plan, creditsRemaining, creditsTotal, onResetCredits, onClearHistory, onUpgradeClick }: {
-  usageLog: UsageLogEntry[]; plan: PlanType; creditsRemaining: number; creditsTotal: number
+function AdminTab({ usageLog, plan, creditsRemaining, creditsTotal, planStart, onResetCredits, onClearHistory, onUpgradeClick }: {
+  usageLog: UsageLogEntry[]; plan: PlanType; creditsRemaining: number; creditsTotal: number; planStart: string
   onResetCredits: () => void; onClearHistory: () => void; onUpgradeClick: () => void
 }) {
   const metrics = getSimulatedMetrics()
@@ -367,6 +367,12 @@ function AdminTab({ usageLog, plan, creditsRemaining, creditsTotal, onResetCredi
               <span className="font-semibold">{totalCreditsUsed} / {creditsTotal}</span>
             </div>
             <Progress value={creditsTotal > 0 ? ((creditsTotal - creditsRemaining) / creditsTotal) * 100 : 0} className="h-2" />
+            {planStart && (
+              <div className="flex items-center justify-between text-xs text-muted-foreground">
+                <span>Billing cycle started</span>
+                <span className="font-medium">{new Date(planStart).toLocaleDateString()}</span>
+              </div>
+            )}
             <div className="grid grid-cols-2 gap-3 pt-2">
               {[
                 { label: 'Blog Posts', count: blogCount, icon: <HiOutlineDocumentText className="h-4 w-4 text-primary" /> },
@@ -1086,7 +1092,7 @@ export default function Page() {
                 <TabsContent value="email" className="mt-0 h-full"><EmailTab onGenerated={handleEmailGenerated} restoredData={restoredEmail} {...monetizationProps} /></TabsContent>
                 <TabsContent value="editor" className="mt-0 h-full"><EditorTab onGenerated={handleEditorGenerated} restoredData={restoredEditor} {...monetizationProps} /></TabsContent>
                 <TabsContent value="admin" className="mt-0">
-                  <AdminTab usageLog={usageLog} plan={plan} creditsRemaining={creditsRemaining} creditsTotal={creditsTotal} onResetCredits={handleResetCredits} onClearHistory={handleClearUsageHistory} onUpgradeClick={() => setShowPricing(true)} />
+                  <AdminTab usageLog={usageLog} plan={plan} creditsRemaining={creditsRemaining} creditsTotal={creditsTotal} planStart={planStart} onResetCredits={handleResetCredits} onClearHistory={handleClearUsageHistory} onUpgradeClick={() => setShowPricing(true)} />
                 </TabsContent>
               </div>
             </Tabs>
