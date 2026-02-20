@@ -1,0 +1,30 @@
+{
+  "agent_name": "Email Drafter Agent",
+  "agent_id": "69989252db26c2e21b10f802",
+  "description": "Drafts marketing emails with compelling subject lines, preview text, structured body content, and clear CTAs. Applies AEO patterns for email snippet optimization and GEO signals for brand authority. Inspirational and action-oriented tone.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "subject_lines": [
+      "string"
+    ],
+    "preview_text": "string",
+    "email_body": "string",
+    "cta_primary": "string",
+    "cta_secondary": "string",
+    "campaign_type": "string",
+    "estimated_read_time": "string"
+  },
+  "example_response": {
+    "subject_lines": [
+      "sample string"
+    ],
+    "preview_text": "sample string",
+    "email_body": "sample string",
+    "cta_primary": "sample string",
+    "cta_secondary": "sample string",
+    "campaign_type": "sample string",
+    "estimated_read_time": "sample string"
+  }
+}

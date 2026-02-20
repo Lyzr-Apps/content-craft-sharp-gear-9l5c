@@ -1,0 +1,51 @@
+{
+  "agent_name": "Content Editor Agent",
+  "agent_id": "69989252f1c47561a67ba2a5",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "optimized_content": { "type": "string" },
+          "changes_summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "change_type": { "type": "string" },
+                "original": { "type": "string" },
+                "modified": { "type": "string" },
+                "reason": { "type": "string" }
+              },
+              "required": ["change_type", "original", "modified", "reason"],
+              "additionalProperties": false
+            }
+          },
+          "optimization_recommendations": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "readability_score": { "type": "number" },
+          "optimization_areas_applied": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "required": [
+          "optimized_content",
+          "changes_summary",
+          "optimization_recommendations",
+          "readability_score",
+          "optimization_areas_applied"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

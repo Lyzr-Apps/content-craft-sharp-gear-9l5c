@@ -1,0 +1,34 @@
+{
+  "agent_name": "Social Caption Agent",
+  "agent_id": "6998925183c6cf5f620272fc",
+  "description": "Creates platform-specific social media captions (Instagram, Facebook, Twitter/X, LinkedIn) with proper character limits, hashtags, emojis, conversational hooks for AEO, and entity optimization for GEO. Reflects DIY empowerment brand voice.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "captions": [
+      {
+        "platform": "string",
+        "caption": "string",
+        "hashtags": [
+          "string"
+        ],
+        "character_count": "number",
+        "formatting_notes": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "captions": [
+      {
+        "platform": "sample string",
+        "caption": "sample string",
+        "hashtags": [
+          "sample string"
+        ],
+        "character_count": 0,
+        "formatting_notes": "sample string"
+      }
+    ]
+  }
+}

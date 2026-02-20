@@ -1,0 +1,39 @@
+{
+  "agent_name": "Social Caption Agent",
+  "agent_id": "6998925183c6cf5f620272fc",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "captions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "platform": { "type": "string" },
+                "caption": { "type": "string" },
+                "hashtags": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                },
+                "character_count": { "type": "number" },
+                "formatting_notes": { "type": "string" }
+              },
+              "required": ["platform", "caption", "hashtags", "character_count", "formatting_notes"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["captions"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

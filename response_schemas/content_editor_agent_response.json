@@ -1,0 +1,44 @@
+{
+  "agent_name": "Content Editor Agent",
+  "agent_id": "69989252f1c47561a67ba2a5",
+  "description": "Refines and optimizes existing content for brand consistency, grammar, readability, SEO keyword integration, AEO conversational query alignment, GEO entity/topic authority, and structured data markup suggestions.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "optimized_content": "string",
+    "changes_summary": [
+      {
+        "change_type": "string",
+        "original": "string",
+        "modified": "string",
+        "reason": "string"
+      }
+    ],
+    "optimization_recommendations": [
+      "string"
+    ],
+    "readability_score": "number",
+    "optimization_areas_applied": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "optimized_content": "sample string",
+    "changes_summary": [
+      {
+        "change_type": "sample string",
+        "original": "sample string",
+        "modified": "sample string",
+        "reason": "sample string"
+      }
+    ],
+    "optimization_recommendations": [
+      "sample string"
+    ],
+    "readability_score": 0,
+    "optimization_areas_applied": [
+      "sample string"
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "agent_name": "Blog Generator Agent",
+  "agent_id": "6998925162205d38ecc8339d",
+  "description": "Generates full-length blog posts with SEO meta tags, AEO-optimized FAQ sections, entity-rich headings, structured data markup recommendations, and GEO signals for AI chatbot discoverability. Maintains DoIt Center's inspirational DIY tone.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "blog_title": "string",
+    "meta_description": "string",
+    "blog_body": "string",
+    "faq_section": [
+      {
+        "question": "string",
+        "answer": "string"
+      }
+    ],
+    "structured_data_suggestions": "string",
+    "optimization_notes": "string",
+    "word_count": "number",
+    "seo_score": "number"
+  },
+  "example_response": {
+    "blog_title": "sample string",
+    "meta_description": "sample string",
+    "blog_body": "sample string",
+    "faq_section": [
+      {
+        "question": "sample string",
+        "answer": "sample string"
+      }
+    ],
+    "structured_data_suggestions": "sample string",
+    "optimization_notes": "sample string",
+    "word_count": 0,
+    "seo_score": 0
+  }
+}

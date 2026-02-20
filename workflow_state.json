@@ -1,0 +1,20 @@
+{
+  "agents": [
+    {
+      "name": "Blog Generator Agent",
+      "agent_id": "6998925162205d38ecc8339d"
+    },
+    {
+      "name": "Social Caption Agent",
+      "agent_id": "6998925183c6cf5f620272fc"
+    },
+    {
+      "name": "Email Drafter Agent",
+      "agent_id": "69989252db26c2e21b10f802"
+    },
+    {
+      "name": "Content Editor Agent",
+      "agent_id": "69989252f1c47561a67ba2a5"
+    }
+  ]
+}

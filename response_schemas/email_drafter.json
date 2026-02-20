@@ -1,0 +1,39 @@
+{
+  "agent_name": "Email Drafter Agent",
+  "agent_id": "69989252db26c2e21b10f802",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "subject_lines": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "preview_text": { "type": "string" },
+          "email_body": { "type": "string" },
+          "cta_primary": { "type": "string" },
+          "cta_secondary": { "type": "string" },
+          "campaign_type": { "type": "string" },
+          "estimated_read_time": { "type": "string" }
+        },
+        "required": [
+          "subject_lines",
+          "preview_text",
+          "email_body",
+          "cta_primary",
+          "cta_secondary",
+          "campaign_type",
+          "estimated_read_time"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

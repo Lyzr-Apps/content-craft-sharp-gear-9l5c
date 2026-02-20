@@ -1,0 +1,49 @@
+{
+  "agent_name": "Blog Generator Agent",
+  "agent_id": "6998925162205d38ecc8339d",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "blog_title": { "type": "string" },
+          "meta_description": { "type": "string" },
+          "blog_body": { "type": "string" },
+          "faq_section": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "question": { "type": "string" },
+                "answer": { "type": "string" }
+              },
+              "required": ["question", "answer"],
+              "additionalProperties": false
+            }
+          },
+          "structured_data_suggestions": { "type": "string" },
+          "optimization_notes": { "type": "string" },
+          "word_count": { "type": "number" },
+          "seo_score": { "type": "number" }
+        },
+        "required": [
+          "blog_title",
+          "meta_description",
+          "blog_body",
+          "faq_section",
+          "structured_data_suggestions",
+          "optimization_notes",
+          "word_count",
+          "seo_score"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}
