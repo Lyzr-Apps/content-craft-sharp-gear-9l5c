@@ -4,7 +4,7 @@ import React, { useState, useCallback, useRef, useEffect } from 'react'
 import { callAIAgent, type AIAgentResponse } from '@/lib/aiAgent'
 import { copyToClipboard } from '@/lib/clipboard'
 import { cn } from '@/lib/utils'
-import { HiOutlineDocumentText, HiOutlineShare, HiOutlineMail, HiOutlinePencilAlt, HiOutlineClipboardCopy, HiOutlineRefresh, HiOutlineX, HiOutlineChevronDown, HiOutlineChevronUp, HiOutlineClock, HiOutlineCheck, HiOutlinePlus, HiOutlineTag, HiOutlineSearch } from 'react-icons/hi'
+import { HiOutlineDocumentText, HiOutlineShare, HiOutlineMail, HiOutlinePencilAlt, HiOutlineClipboardCopy, HiOutlineRefresh, HiOutlineX, HiOutlineChevronDown, HiOutlineChevronUp, HiOutlineClock, HiOutlineCheck, HiOutlinePlus, HiOutlineTag, HiOutlineSearch, HiOutlineSparkles, HiOutlineLightningBolt } from 'react-icons/hi'
 import { FaInstagram, FaFacebook, FaTwitter, FaLinkedin } from 'react-icons/fa'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -14,7 +14,6 @@ import { Label } from '@/components/ui/label'
 import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
 import { ScrollArea } from '@/components/ui/scroll-area'
-import { Switch } from '@/components/ui/switch'
 import { Separator } from '@/components/ui/separator'
 import { Progress } from '@/components/ui/progress'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -81,63 +80,6 @@ interface HistoryEntry {
   title: string
   timestamp: string
   data: any
-}
-
-// ─── Sample Data ───
-const SAMPLE_BLOG: BlogResponse = {
-  blog_title: '5 DIY Bathroom Renovation Tips That Save You Thousands',
-  meta_description: 'Transform your bathroom on a budget with these 5 expert DIY renovation tips. Learn how to save thousands while achieving a professional-looking result.',
-  blog_body: '<h2>Introduction</h2><p>Renovating your bathroom does not have to break the bank. With the right approach and some elbow grease, you can transform your space into a stunning retreat without hiring expensive contractors.</p><h2>1. Refinish Instead of Replace</h2><p>One of the biggest budget-savers is refinishing your existing bathtub and vanity instead of replacing them. A professional refinishing kit costs around $30-50 and can make old fixtures look brand new.</p><h2>2. Paint Your Tiles</h2><p>Tile paint has come a long way. Modern tile paints are durable, water-resistant, and available in countless colors. This single change can dramatically transform your bathroom for under $100.</p><h2>3. Update Hardware and Fixtures</h2><p>New faucets, towel bars, and cabinet handles can modernize any bathroom. Look for deals at home improvement stores or online retailers for quality fixtures at discount prices.</p><h2>4. Install a New Vanity Mirror</h2><p>A statement mirror instantly elevates the entire room. Consider frameless, LED-backlit, or vintage-framed options to match your desired aesthetic.</p><h2>5. Add Fresh Caulking and Grout</h2><p>Nothing makes a bathroom look dated like yellowed caulking or dirty grout. Re-caulking and re-grouting is inexpensive and makes everything look crisp and clean.</p><h2>Conclusion</h2><p>With these five DIY tips, you can achieve a bathroom renovation that looks like it cost thousands but actually stayed well within budget. Start with the highest-impact changes and work your way through the list.</p>',
-  faq_section: [
-    { question: 'How much can I save with a DIY bathroom renovation?', answer: 'On average, DIY renovations can save you 40-60% compared to hiring a contractor, potentially saving $3,000-$8,000 on a typical bathroom project.' },
-    { question: 'What tools do I need for basic bathroom renovations?', answer: 'Essential tools include a drill, caulking gun, level, tape measure, utility knife, and basic painting supplies. Most can be purchased for under $100 total.' },
-    { question: 'How long does a DIY bathroom renovation take?', answer: 'A basic refresh following these tips can be completed in a single weekend. More extensive renovations may take 1-2 weeks working part-time.' }
-  ],
-  structured_data_suggestions: '{"@context":"https://schema.org","@type":"HowTo","name":"DIY Bathroom Renovation","step":[{"@type":"HowToStep","name":"Refinish fixtures"},{"@type":"HowToStep","name":"Paint tiles"},{"@type":"HowToStep","name":"Update hardware"}]}',
-  optimization_notes: 'Target keyword density is optimal at 1.8%. Include internal links to related product pages. Add alt text to all images. Consider adding a cost comparison table for better featured snippet potential.',
-  word_count: 487,
-  seo_score: 88
-}
-
-const SAMPLE_SOCIAL: SocialResponse = {
-  captions: [
-    { platform: 'Instagram', caption: 'Transform your bathroom without breaking the bank! These 5 simple DIY tips will save you THOUSANDS on your next renovation. Swipe to see the before & after that blew our minds.', hashtags: ['#DIYBathroom', '#HomeReno', '#BudgetRenovation', '#BathroomMakeover', '#DoItYourself'], character_count: 178, formatting_notes: 'Use carousel format with before/after photos. Place hashtags in the first comment for cleaner aesthetics.' },
-    { platform: 'Facebook', caption: 'Thinking about renovating your bathroom? Before you call a contractor, check out these 5 genius DIY tips that could save you thousands. From refinishing your tub to painting your tiles - you will be amazed at what a weekend of work can accomplish!', hashtags: ['#DIY', '#HomeImprovement', '#BathroomReno'], character_count: 254, formatting_notes: 'Include a link to the full blog post. Facebook posts with images get 2.3x more engagement.' },
-    { platform: 'Twitter/X', caption: '5 DIY bathroom renovation tips that saved us $5,000+. No contractor needed. Thread below.', hashtags: ['#DIY', '#HomeReno'], character_count: 89, formatting_notes: 'Post as a thread with one tip per tweet. Add images to each tweet for maximum engagement.' },
-    { platform: 'LinkedIn', caption: 'The home improvement industry is booming, and more homeowners are taking the DIY route. Here are 5 bathroom renovation strategies that deliver professional results at a fraction of the cost. Perfect for property managers and real estate investors looking to maximize ROI.', hashtags: ['#RealEstate', '#PropertyManagement', '#HomeImprovement'], character_count: 271, formatting_notes: 'Professional tone appropriate for LinkedIn audience. Consider tagging relevant industry connections.' }
-  ]
-}
-
-const SAMPLE_EMAIL: EmailResponse = {
-  subject_lines: [
-    'Transform Your Bathroom This Weekend (Save $5,000+)',
-    'The 5 DIY Bathroom Hacks Contractors Do Not Want You to Know',
-    'Your Dream Bathroom Is Closer Than You Think - Here Is How'
-  ],
-  preview_text: 'Discover budget-friendly renovation tips that deliver stunning results without the contractor price tag.',
-  email_body: '<h2>Ready to Transform Your Bathroom?</h2><p>Hi there,</p><p>We know the feeling - you walk into your bathroom every morning and think, "This space needs a serious upgrade." But the thought of spending $10,000+ on a contractor renovation keeps you stuck.</p><p>What if we told you that you could achieve stunning results for a fraction of the cost?</p><h3>Our Top 5 DIY Tips:</h3><ol><li><strong>Refinish, do not replace</strong> - Save 70% on fixtures</li><li><strong>Paint your tiles</strong> - A $50 transformation</li><li><strong>Swap out hardware</strong> - Instant modernization</li><li><strong>Add a statement mirror</strong> - Elevate the entire room</li><li><strong>Fresh caulking and grout</strong> - The final polish</li></ol><p>Ready to get started? We have put together a complete step-by-step guide with product recommendations and video tutorials.</p>',
-  cta_primary: 'Get the Free DIY Guide',
-  cta_secondary: 'Shop Renovation Supplies',
-  campaign_type: 'Product Launch',
-  estimated_read_time: '2 minutes'
-}
-
-const SAMPLE_EDITOR: EditorResponse = {
-  optimized_content: 'Transform your bathroom without breaking the bank. These five expert-approved DIY renovation tips will help you save thousands while achieving professional-quality results. From refinishing fixtures to updating hardware, discover budget-friendly strategies that deliver stunning transformations.',
-  changes_summary: [
-    { change_type: 'SEO', original: 'Fix up your bathroom cheaply', modified: 'Transform your bathroom without breaking the bank', reason: 'Stronger action verb and more specific language improves search intent matching.' },
-    { change_type: 'Readability', original: 'really good tips that work well', modified: 'expert-approved DIY renovation tips', reason: 'Replaced vague qualifiers with specific, authoritative language.' },
-    { change_type: 'Grammar', original: 'will help you to save', modified: 'will help you save', reason: 'Removed unnecessary infinitive marker for conciseness.' }
-  ],
-  optimization_recommendations: [
-    'Add a meta description under 160 characters targeting the primary keyword.',
-    'Include at least 3 internal links to related content.',
-    'Break content into shorter paragraphs (2-3 sentences max).',
-    'Add subheadings every 200-300 words for better scanability.',
-    'Include a numbered list or bullet points for key takeaways.'
-  ],
-  readability_score: 82,
-  optimization_areas_applied: ['SEO', 'Readability', 'Grammar', 'Brand Tone']
 }
 
 // ─── ErrorBoundary ───
@@ -284,7 +226,7 @@ function TypeIcon({ type }: { type: string }) {
 }
 
 // ─── Blog Tab ───
-function BlogTab({ onGenerated, sampleOn }: { onGenerated: (data: BlogResponse) => void; sampleOn: boolean }) {
+function BlogTab({ onGenerated, restoredData }: { onGenerated: (data: BlogResponse) => void; restoredData: BlogResponse | null }) {
   const [topic, setTopic] = useState('')
   const [keywords, setKeywords] = useState<string[]>([])
   const [kwInput, setKwInput] = useState('')
@@ -294,17 +236,12 @@ function BlogTab({ onGenerated, sampleOn }: { onGenerated: (data: BlogResponse) 
   const [result, setResult] = useState<BlogResponse | null>(null)
   const [error, setError] = useState('')
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null)
-  const [activeAgentId, setActiveAgentId] = useState<string | null>(null)
 
   useEffect(() => {
-    if (sampleOn) {
-      setResult(SAMPLE_BLOG)
-      setTopic('5 DIY Bathroom Renovation Tips')
-      setKeywords(['bathroom renovation', 'DIY', 'budget-friendly'])
-    } else {
-      setResult(null)
+    if (restoredData) {
+      setResult(restoredData)
     }
-  }, [sampleOn])
+  }, [restoredData])
 
   const addKeyword = useCallback(() => {
     const kw = kwInput.trim()
@@ -322,7 +259,6 @@ function BlogTab({ onGenerated, sampleOn }: { onGenerated: (data: BlogResponse) 
     if (!topic.trim()) return
     setLoading(true)
     setError('')
-    setActiveAgentId(BLOG_AGENT_ID)
     const msg = `Generate a blog post about: ${topic}. Keywords: ${keywords.join(', ')}. Length: ${length}. Notes: ${notes}`
     try {
       const res: AIAgentResponse = await callAIAgent(msg, BLOG_AGENT_ID)
@@ -337,7 +273,6 @@ function BlogTab({ onGenerated, sampleOn }: { onGenerated: (data: BlogResponse) 
       setError('An unexpected error occurred.')
     }
     setLoading(false)
-    setActiveAgentId(null)
   }, [topic, keywords, length, notes, onGenerated])
 
   const buildCopyText = useCallback(() => {
@@ -403,7 +338,6 @@ function BlogTab({ onGenerated, sampleOn }: { onGenerated: (data: BlogResponse) 
             <Button onClick={handleGenerate} disabled={loading || !topic.trim()} className="w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-medium">
               {loading ? <><HiOutlineRefresh className="h-4 w-4 animate-spin mr-2" /> Generating...</> : 'Generate Blog Post'}
             </Button>
-            {activeAgentId && <p className="text-xs text-muted-foreground text-center">Agent active: Blog Generator</p>}
           </CardContent>
         </Card>
       </div>
@@ -416,9 +350,11 @@ function BlogTab({ onGenerated, sampleOn }: { onGenerated: (data: BlogResponse) 
             {error && <div className="p-6"><div className="bg-red-50 text-red-700 border border-red-200 rounded-xl p-4 text-sm">{error}</div></div>}
             {!loading && !error && !result && (
               <div className="flex flex-col items-center justify-center h-96 text-center p-6">
-                <HiOutlineDocumentText className="h-12 w-12 text-muted-foreground/40 mb-3" />
-                <p className="text-muted-foreground font-medium">Your blog post will appear here</p>
-                <p className="text-sm text-muted-foreground/70 mt-1">Fill in the form and click Generate to get started</p>
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-100 to-amber-100 flex items-center justify-center mb-4">
+                  <HiOutlineDocumentText className="h-8 w-8 text-orange-500" />
+                </div>
+                <p className="text-foreground font-semibold text-lg">Create your first blog post</p>
+                <p className="text-sm text-muted-foreground mt-2 max-w-sm">Enter a topic and keywords to generate an SEO-optimized blog post with FAQ sections and structured data</p>
               </div>
             )}
             {!loading && result && (
@@ -497,7 +433,7 @@ function BlogTab({ onGenerated, sampleOn }: { onGenerated: (data: BlogResponse) 
 }
 
 // ─── Social Tab ───
-function SocialTab({ onGenerated, sampleOn }: { onGenerated: (data: SocialResponse) => void; sampleOn: boolean }) {
+function SocialTab({ onGenerated, restoredData }: { onGenerated: (data: SocialResponse) => void; restoredData: SocialResponse | null }) {
   const [platforms, setPlatforms] = useState<string[]>(['Instagram'])
   const [topic, setTopic] = useState('')
   const [tone, setTone] = useState('default')
@@ -506,14 +442,10 @@ function SocialTab({ onGenerated, sampleOn }: { onGenerated: (data: SocialRespon
   const [error, setError] = useState('')
 
   useEffect(() => {
-    if (sampleOn) {
-      setResult(SAMPLE_SOCIAL)
-      setTopic('DIY Bathroom Renovation Tips')
-      setPlatforms(['Instagram', 'Facebook', 'Twitter/X', 'LinkedIn'])
-    } else {
-      setResult(null)
+    if (restoredData) {
+      setResult(restoredData)
     }
-  }, [sampleOn])
+  }, [restoredData])
 
   const togglePlatform = useCallback((p: string) => {
     setPlatforms(prev => prev.includes(p) ? prev.filter(x => x !== p) : [...prev, p])
@@ -596,9 +528,11 @@ function SocialTab({ onGenerated, sampleOn }: { onGenerated: (data: SocialRespon
             {error && <div className="p-6"><div className="bg-red-50 text-red-700 border border-red-200 rounded-xl p-4 text-sm">{error}</div></div>}
             {!loading && !error && !result && (
               <div className="flex flex-col items-center justify-center h-96 text-center p-6">
-                <HiOutlineShare className="h-12 w-12 text-muted-foreground/40 mb-3" />
-                <p className="text-muted-foreground font-medium">Captions will appear here</p>
-                <p className="text-sm text-muted-foreground/70 mt-1">Select platforms, enter your topic, and generate</p>
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-100 to-rose-100 flex items-center justify-center mb-4">
+                  <HiOutlineShare className="h-8 w-8 text-pink-500" />
+                </div>
+                <p className="text-foreground font-semibold text-lg">Generate social captions</p>
+                <p className="text-sm text-muted-foreground mt-2 max-w-sm">Select your platforms and enter a topic to create engaging, platform-optimized captions</p>
               </div>
             )}
             {!loading && result && Array.isArray(result.captions) && (
@@ -644,7 +578,7 @@ function SocialTab({ onGenerated, sampleOn }: { onGenerated: (data: SocialRespon
 }
 
 // ─── Email Tab ───
-function EmailTab({ onGenerated, sampleOn }: { onGenerated: (data: EmailResponse) => void; sampleOn: boolean }) {
+function EmailTab({ onGenerated, restoredData }: { onGenerated: (data: EmailResponse) => void; restoredData: EmailResponse | null }) {
   const [campaignGoal, setCampaignGoal] = useState('promotion')
   const [audience, setAudience] = useState('')
   const [keyMessage, setKeyMessage] = useState('')
@@ -655,15 +589,10 @@ function EmailTab({ onGenerated, sampleOn }: { onGenerated: (data: EmailResponse
   const [selectedSubject, setSelectedSubject] = useState(0)
 
   useEffect(() => {
-    if (sampleOn) {
-      setResult(SAMPLE_EMAIL)
-      setAudience('Homeowners interested in DIY')
-      setKeyMessage('Discover budget-friendly bathroom renovation tips')
-      setCtaGoal('Download the free DIY guide')
-    } else {
-      setResult(null)
+    if (restoredData) {
+      setResult(restoredData)
     }
-  }, [sampleOn])
+  }, [restoredData])
 
   const handleGenerate = useCallback(async () => {
     if (!keyMessage.trim()) return
@@ -743,9 +672,11 @@ function EmailTab({ onGenerated, sampleOn }: { onGenerated: (data: EmailResponse
             {error && <div className="p-6"><div className="bg-red-50 text-red-700 border border-red-200 rounded-xl p-4 text-sm">{error}</div></div>}
             {!loading && !error && !result && (
               <div className="flex flex-col items-center justify-center h-96 text-center p-6">
-                <HiOutlineMail className="h-12 w-12 text-muted-foreground/40 mb-3" />
-                <p className="text-muted-foreground font-medium">Your email draft will appear here</p>
-                <p className="text-sm text-muted-foreground/70 mt-1">Set your campaign details and click Draft Email</p>
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-100 to-indigo-100 flex items-center justify-center mb-4">
+                  <HiOutlineMail className="h-8 w-8 text-blue-500" />
+                </div>
+                <p className="text-foreground font-semibold text-lg">Draft your first email</p>
+                <p className="text-sm text-muted-foreground mt-2 max-w-sm">Set your campaign details to generate a high-converting marketing email with A/B subject lines</p>
               </div>
             )}
             {!loading && result && (
@@ -817,7 +748,7 @@ function EmailTab({ onGenerated, sampleOn }: { onGenerated: (data: EmailResponse
 }
 
 // ─── Editor Tab ───
-function EditorTab({ onGenerated, sampleOn }: { onGenerated: (data: EditorResponse) => void; sampleOn: boolean }) {
+function EditorTab({ onGenerated, restoredData }: { onGenerated: (data: EditorResponse) => void; restoredData: EditorResponse | null }) {
   const [content, setContent] = useState('')
   const [focusAreas, setFocusAreas] = useState<string[]>(['SEO'])
   const [loading, setLoading] = useState(false)
@@ -826,14 +757,10 @@ function EditorTab({ onGenerated, sampleOn }: { onGenerated: (data: EditorRespon
   const [expandedChange, setExpandedChange] = useState<number | null>(null)
 
   useEffect(() => {
-    if (sampleOn) {
-      setResult(SAMPLE_EDITOR)
-      setContent('Fix up your bathroom cheaply. Here are some really good tips that work well. These will help you to save money on your next project.')
-      setFocusAreas(['SEO', 'Readability', 'Grammar', 'Brand Tone'])
-    } else {
-      setResult(null)
+    if (restoredData) {
+      setResult(restoredData)
     }
-  }, [sampleOn])
+  }, [restoredData])
 
   const focusOptions = ['SEO', 'AEO', 'GEO', 'Brand Tone', 'Grammar', 'Readability']
 
@@ -901,9 +828,11 @@ function EditorTab({ onGenerated, sampleOn }: { onGenerated: (data: EditorRespon
             {error && <div className="p-6"><div className="bg-red-50 text-red-700 border border-red-200 rounded-xl p-4 text-sm">{error}</div></div>}
             {!loading && !error && !result && (
               <div className="flex flex-col items-center justify-center h-96 text-center p-6">
-                <HiOutlinePencilAlt className="h-12 w-12 text-muted-foreground/40 mb-3" />
-                <p className="text-muted-foreground font-medium">Optimized content will appear here</p>
-                <p className="text-sm text-muted-foreground/70 mt-1">Paste content, choose focus areas, and optimize</p>
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-100 to-teal-100 flex items-center justify-center mb-4">
+                  <HiOutlinePencilAlt className="h-8 w-8 text-emerald-500" />
+                </div>
+                <p className="text-foreground font-semibold text-lg">Optimize your content</p>
+                <p className="text-sm text-muted-foreground mt-2 max-w-sm">Paste existing content and select optimization areas to enhance it with AI</p>
               </div>
             )}
             {!loading && result && (
@@ -991,48 +920,15 @@ function EditorTab({ onGenerated, sampleOn }: { onGenerated: (data: EditorRespon
   )
 }
 
-// ─── Agent Info Card ───
-function AgentInfoCard({ activeAgentId }: { activeAgentId: string | null }) {
-  const agents = [
-    { id: BLOG_AGENT_ID, name: 'Blog Generator', purpose: 'SEO-optimized blog posts', icon: <HiOutlineDocumentText className="h-4 w-4" /> },
-    { id: SOCIAL_AGENT_ID, name: 'Social Caption', purpose: 'Platform-specific captions', icon: <HiOutlineShare className="h-4 w-4" /> },
-    { id: EMAIL_AGENT_ID, name: 'Email Drafter', purpose: 'Marketing email campaigns', icon: <HiOutlineMail className="h-4 w-4" /> },
-    { id: EDITOR_AGENT_ID, name: 'Content Editor', purpose: 'Content optimization', icon: <HiOutlinePencilAlt className="h-4 w-4" /> }
-  ]
-
-  return (
-    <Card className="backdrop-blur-[16px] bg-white/75 border-white/[0.18] shadow-md">
-      <CardContent className="p-3">
-        <p className="text-xs font-semibold text-muted-foreground mb-2">AI Agents</p>
-        <div className="space-y-1">
-          {agents.map(agent => (
-            <div key={agent.id} className={cn('flex items-center gap-2 px-2 py-1.5 rounded-lg text-xs transition-colors', activeAgentId === agent.id ? 'bg-primary/10 text-primary' : 'text-foreground/70')}>
-              <div className={cn('w-1.5 h-1.5 rounded-full shrink-0', activeAgentId === agent.id ? 'bg-primary animate-pulse' : 'bg-muted-foreground/30')} />
-              {agent.icon}
-              <div className="min-w-0 flex-1">
-                <p className="font-medium truncate">{agent.name}</p>
-                <p className="text-muted-foreground truncate text-[10px]">{agent.purpose}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </CardContent>
-    </Card>
-  )
-}
-
 // ─── Main Page ───
 export default function Page() {
   const [activeTab, setActiveTab] = useState('blog')
-  const [sampleOn, setSampleOn] = useState(false)
   const [history, setHistory] = useState<HistoryEntry[]>([])
-  const [activeAgentId, setActiveAgentId] = useState<string | null>(null)
   const [sidebarOpen, setSidebarOpen] = useState(true)
-  const [currentTime, setCurrentTime] = useState('')
-
-  useEffect(() => {
-    setCurrentTime(new Date().toLocaleTimeString())
-  }, [])
+  const [restoredBlog, setRestoredBlog] = useState<BlogResponse | null>(null)
+  const [restoredSocial, setRestoredSocial] = useState<SocialResponse | null>(null)
+  const [restoredEmail, setRestoredEmail] = useState<EmailResponse | null>(null)
+  const [restoredEditor, setRestoredEditor] = useState<EditorResponse | null>(null)
 
   const addToHistory = useCallback((type: HistoryEntry['type'], title: string, data: any) => {
     setHistory(prev => [{
@@ -1064,6 +960,23 @@ export default function Page() {
 
   const handleHistoryClick = useCallback((entry: HistoryEntry) => {
     setActiveTab(entry.type)
+    // Clear all restored data first to avoid stale refs
+    setRestoredBlog(null)
+    setRestoredSocial(null)
+    setRestoredEmail(null)
+    setRestoredEditor(null)
+    // Use setTimeout to allow the state reset to flush, then set the new data
+    setTimeout(() => {
+      if (entry.type === 'blog') {
+        setRestoredBlog(entry.data as BlogResponse)
+      } else if (entry.type === 'social') {
+        setRestoredSocial(entry.data as SocialResponse)
+      } else if (entry.type === 'email') {
+        setRestoredEmail(entry.data as EmailResponse)
+      } else if (entry.type === 'editor') {
+        setRestoredEditor(entry.data as EditorResponse)
+      }
+    }, 0)
   }, [])
 
   return (
@@ -1077,21 +990,19 @@ export default function Page() {
                 <HiOutlinePencilAlt className="h-5 w-5 text-white" />
               </div>
               <div>
-                <h1 className="text-lg font-bold tracking-tight text-foreground">DoIt Center AI Content Studio</h1>
-                <p className="text-xs text-muted-foreground -mt-0.5">Create, optimize, and publish with AI</p>
+                <h1 className="text-lg font-bold tracking-tight text-foreground">DoIt Center</h1>
+                <p className="text-xs text-muted-foreground -mt-0.5">AI Content Studio</p>
               </div>
             </div>
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-2">
-                <Label htmlFor="sample-toggle" className="text-xs text-muted-foreground cursor-pointer">Sample Data</Label>
-                <Switch id="sample-toggle" checked={sampleOn} onCheckedChange={setSampleOn} />
-              </div>
-            </div>
+            <Badge variant="outline" className="gap-1.5 text-xs font-medium text-muted-foreground border-border/60 bg-white/60 backdrop-blur-sm">
+              <HiOutlineSparkles className="h-3.5 w-3.5 text-amber-500" />
+              Powered by AI
+            </Badge>
           </div>
         </header>
 
         <div className="flex h-[calc(100vh-64px)]">
-          {/* Left Sidebar — Recent Generations */}
+          {/* Left Sidebar -- Recent Generations */}
           <aside className={cn('border-r border-border bg-card/50 backdrop-blur-md transition-all duration-300 flex flex-col', sidebarOpen ? 'w-[280px]' : 'w-0 overflow-hidden')}>
             <div className="p-4 border-b border-border">
               <div className="flex items-center justify-between">
@@ -1125,8 +1036,16 @@ export default function Page() {
                 </div>
               )}
             </ScrollArea>
-            <div className="p-3 border-t border-border">
-              <AgentInfoCard activeAgentId={activeAgentId} />
+            <div className="p-4 border-t border-border">
+              <div className="flex items-center gap-2">
+                <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-sm">
+                  <HiOutlinePencilAlt className="h-3.5 w-3.5 text-white" />
+                </div>
+                <div>
+                  <p className="text-xs font-semibold text-foreground leading-tight">DoIt Center</p>
+                  <p className="text-[10px] text-muted-foreground leading-tight">AI Content Studio</p>
+                </div>
+              </div>
             </div>
           </aside>
 
@@ -1142,35 +1061,35 @@ export default function Page() {
                 <TabsList className="bg-muted/60 backdrop-blur-md">
                   <TabsTrigger value="blog" className="gap-1.5 data-[state=active]:bg-white data-[state=active]:shadow-sm">
                     <HiOutlineDocumentText className="h-4 w-4" />
-                    <span className="hidden sm:inline">Blog</span>
+                    <span>Blog</span>
                   </TabsTrigger>
                   <TabsTrigger value="social" className="gap-1.5 data-[state=active]:bg-white data-[state=active]:shadow-sm">
                     <HiOutlineShare className="h-4 w-4" />
-                    <span className="hidden sm:inline">Social</span>
+                    <span>Social</span>
                   </TabsTrigger>
                   <TabsTrigger value="email" className="gap-1.5 data-[state=active]:bg-white data-[state=active]:shadow-sm">
                     <HiOutlineMail className="h-4 w-4" />
-                    <span className="hidden sm:inline">Email</span>
+                    <span>Email</span>
                   </TabsTrigger>
                   <TabsTrigger value="editor" className="gap-1.5 data-[state=active]:bg-white data-[state=active]:shadow-sm">
                     <HiOutlinePencilAlt className="h-4 w-4" />
-                    <span className="hidden sm:inline">Editor</span>
+                    <span>Editor</span>
                   </TabsTrigger>
                 </TabsList>
               </div>
 
               <div className="flex-1 overflow-y-auto px-6 py-4">
                 <TabsContent value="blog" className="mt-0 h-full">
-                  <BlogTab onGenerated={handleBlogGenerated} sampleOn={sampleOn} />
+                  <BlogTab onGenerated={handleBlogGenerated} restoredData={restoredBlog} />
                 </TabsContent>
                 <TabsContent value="social" className="mt-0 h-full">
-                  <SocialTab onGenerated={handleSocialGenerated} sampleOn={sampleOn} />
+                  <SocialTab onGenerated={handleSocialGenerated} restoredData={restoredSocial} />
                 </TabsContent>
                 <TabsContent value="email" className="mt-0 h-full">
-                  <EmailTab onGenerated={handleEmailGenerated} sampleOn={sampleOn} />
+                  <EmailTab onGenerated={handleEmailGenerated} restoredData={restoredEmail} />
                 </TabsContent>
                 <TabsContent value="editor" className="mt-0 h-full">
-                  <EditorTab onGenerated={handleEditorGenerated} sampleOn={sampleOn} />
+                  <EditorTab onGenerated={handleEditorGenerated} restoredData={restoredEditor} />
                 </TabsContent>
               </div>
             </Tabs>
